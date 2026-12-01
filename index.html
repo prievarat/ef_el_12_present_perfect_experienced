@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Experience Interviewer: Present Perfect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-300: #F9C97A;
+      --primary-500: #F4A329;
+      --primary-700: #B45309;
+      --secondary-300: #7EDAD6;
+      --secondary-500: #2BB6B4;
+      --secondary-700: #0F766E;
+      --accent-300: #F49DB8;
+      --accent-500: #E8467B;
+      --accent-700: #A61E4D;
+      --bg: #FFF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F5F7FA;
+      --border: #E6E9EF;
+      --text: #1F2937;
+      --text-2: #4B5563;
+      --text-muted: #6B7280;
+      --text-inverse: #FFFFFF;
+      --success: #2F9E44;
+      --warning: #F59F00;
+      --error: #D92D20;
+      --info: #2563EB;
+
+      --radius-card: 16px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 4px 14px rgba(17, 24, 39, 0.08);
+      --shadow-hover: 0 8px 20px rgba(17, 24, 39, 0.12);
+      --transition: all 180ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Nunito", "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Layout Containers */
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Screen Management */
+    .screen {
+      display: none;
+      animation: fadeIn 220ms ease;
+    }
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card Component */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: var(--transition);
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--primary-700);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--secondary-700);
+      margin-bottom: 6px;
+    }
+    p {
+      color: var(--text-2);
+      margin-bottom: 16px;
+    }
+    .text-muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Pill Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-pt-1 { background-color: #E6F4EA; color: var(--success); }
+    .badge-pt-2 { background-color: #FEF3C7; color: var(--primary-700); }
+    .badge-pt-3 { background-color: #FCE7F3; color: var(--accent-700); }
+    .badge-role { background-color: #CCFBF1; color: var(--secondary-700); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+    .btn-primary {
+      background-color: var(--primary-700);
+      color: var(--text-inverse);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: #92400E;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(180, 83, 9, 0.25);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 2px solid var(--primary-300);
+      color: var(--primary-700);
+    }
+    .btn-ghost:hover {
+      background-color: #FEF3C7;
+    }
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.85rem;
+    }
+
+    /* Form Inputs */
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .text-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background-color: var(--surface-alt);
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
+      transition: var(--transition);
+    }
+    .text-input:focus {
+      border-color: var(--primary-500);
+      background-color: var(--surface);
+      box-shadow: 0 0 0 4px rgba(244, 163, 41, 0.15);
+    }
+
+    /* Role Radio Cards */
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 600px) {
+      .role-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .role-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      cursor: pointer;
+      background: var(--surface);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      user-select: none;
+    }
+    .role-card:hover {
+      border-color: var(--primary-300);
+      transform: translateY(-2px);
+    }
+    .role-card.selected {
+      border-color: var(--primary-700);
+      background-color: #FFFBEB;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.1);
+    }
+    .role-card input[type="radio"] {
+      display: none;
+    }
+    .role-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary-700);
+    }
+
+    /* Sticky Sticky Navigation Header */
+    .sticky-header {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.08);
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+    .stat-pill strong {
+      color: var(--primary-700);
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .question-card.answered {
+      border-color: #D1D5DB;
+      background-color: #FAFAFB;
+    }
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .q-number {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--secondary-700);
+      background-color: #CCFBF1;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+    }
+    .q-prompt-box {
+      margin-bottom: 14px;
+    }
+    .truncated-prompt {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      display: block;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    .truncated-prompt .verb {
+      color: var(--accent-700);
+      background-color: #FDF2F8;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Help / Cheat Drawer */
+    .help-drawer {
+      display: none;
+      background: #FEF3C7;
+      border-left: 4px solid var(--primary-500);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      color: #92400E;
+      animation: fadeIn 150ms ease;
+    }
+    .help-drawer.visible {
+      display: block;
+    }
+
+    /* Action Toggle Buttons */
+    .actions-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .answer-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-choice {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-choice:hover {
+      border-color: #CBD5E1;
+      background: var(--surface-alt);
+    }
+    .btn-choice.selected-yes {
+      background-color: #DCFCE7;
+      border-color: var(--success);
+      color: #14532D;
+      font-weight: 800;
+    }
+    .btn-choice.selected-no {
+      background-color: #FEE2E2;
+      border-color: var(--error);
+      color: #7F1D1D;
+      font-weight: 800;
+    }
+    .btn-help {
+      background: transparent;
+      border: 1px solid var(--primary-300);
+      color: var(--primary-700);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: var(--transition);
+    }
+    .btn-help:hover {
+      background-color: #FFFBEB;
+    }
+
+    /* Results Screen */
+    .persona-badge-large {
+      display: inline-block;
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+    .score-banner {
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border: 2px solid var(--primary-300);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .score-big {
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: var(--primary-700);
+      line-height: 1;
+      margin: 8px 0;
+    }
+    .debrief-box {
+      background-color: #ECFDF5;
+      border-left: 4px solid var(--secondary-500);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .debrief-box h4 {
+      color: var(--secondary-700);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .debrief-box ul {
+      margin-left: 20px;
+      color: var(--text-2);
+      font-size: 0.95rem;
+    }
+    .debrief-box li {
+      margin-bottom: 4px;
+    }
+
+    /* Modal / Alert message */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+      backdrop-filter: blur(3px);
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      animation: fadeIn 180ms ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ==================== SCREEN 1: WELCOME & ROLE ==================== -->
+    <div id="screen-welcome" class="screen active">
+      <div class="card" style="text-align: center; padding-top: 32px; padding-bottom: 32px;">
+        <span style="font-size: 2.8rem; display: block; margin-bottom: 8px;">🧭</span>
+        <h1>Life Experience Interviewer</h1>
+        <p style="font-size: 1.1rem; color: var(--text-2); max-width: 520px; margin: 0 auto 20px;">
+          Practice <strong>"Have you ever...?"</strong> and rate your partner's life experiences to discover their explorer persona!
+        </p>
+
+        <div style="background-color: #F8FAFC; border-radius: 12px; padding: 12px 16px; display: inline-block; margin-bottom: 24px; border: 1px solid var(--border);">
+          <span class="badge badge-role">ESL Speaking Activity</span>
+          <span class="badge badge-pt-2">Target: Present Perfect</span>
+        </div>
+
+        <div style="text-align: left; max-width: 480px; margin: 0 auto;">
+          <div class="form-group">
+            <label class="form-label" for="partner-name">Partner's Name:</label>
+            <input type="text" id="partner-name" class="text-input" placeholder="e.g. Alex, Maria, Leo..." autocomplete="off">
+          </div>
+
+          <label class="form-label">Choose your interviewer role:</label>
+          <div class="role-grid">
+            <label class="role-card selected" id="card-role-a">
+              <input type="radio" name="userRole" value="A" checked>
+              <span class="badge badge-role" style="width: fit-content;">Set A</span>
+              <span class="role-title">Student A</span>
+              <span class="text-muted">Interview Student B with Set A (20 questions)</span>
+            </label>
+
+            <label class="role-card" id="card-role-b">
+              <input type="radio" name="userRole" value="B">
+              <span class="badge badge-role" style="width: fit-content;">Set B</span>
+              <span class="role-title">Student B</span>
+              <span class="text-muted">Interview Student A with Set B (20 questions)</span>
+            </label>
+          </div>
+
+          <button id="btn-start" class="btn btn-primary" style="width: 100%; font-size: 1.1rem;">
+            🚀 Start Interview
+          </button>
+        </div>
+      </div>
+
+      <div class="card" style="background: var(--surface-alt); border-style: dashed;">
+        <h3 style="color: var(--text);">How to play:</h3>
+        <ol style="margin-left: 20px; color: var(--text-2); font-size: 0.95rem; display: flex; flex-direction: column; gap: 6px;">
+          <li>Select your role and enter your partner's name.</li>
+          <li>Turn truncated prompts like <em>"travel / to Europe"</em> into full spoken questions: <strong>"Have you ever travelled to another European country?"</strong></li>
+          <li>Can't formulate it? Click <strong>💡 Help</strong> to check the correct grammar!</li>
+          <li>Check <strong>Yes</strong> or <strong>No</strong> based on their real answers.</li>
+          <li>Reveal their final score and Life Experience Persona!</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 2: INTERVIEW QUESTIONS ==================== -->
+    <div id="screen-interview" class="screen">
+      <!-- Sticky Navigation Bar -->
+      <div class="sticky-header">
+        <div class="header-stats">
+          <div class="stat-pill">
+            Partner: <strong id="bar-partner-name">Alex</strong>
+          </div>
+          <div class="stat-pill">
+            Progress: <strong id="bar-progress">0/20</strong>
+          </div>
+          <div class="stat-pill">
+            Score: <strong id="bar-score">0 pts</strong>
+          </div>
+        </div>
+        <button id="btn-view-results" class="btn btn-primary btn-sm" disabled>
+          Finish & Results ✨
+        </button>
+      </div>
+
+      <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <h2 id="interview-title" style="margin: 0; font-size: 1.25rem;">Question Set</h2>
+        <span class="text-muted" id="interviewer-badge">Role A</span>
+      </div>
+
+      <!-- Question List Container -->
+      <div id="questions-list"></div>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <button id="btn-finish-bottom" class="btn btn-primary" style="padding: 14px 32px; font-size: 1.1rem;" disabled>
+          Finish & Calculate Score ✨
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 3: RESULTS & DEBRIEF ==================== -->
+    <div id="screen-results" class="screen">
+      <div class="card" style="text-align: center;">
+        <div class="score-banner">
+          <span class="persona-badge-large" id="res-persona-icon">🌟</span>
+          <h2 id="res-partner-title" style="margin-bottom: 4px;">Alex's Experience Rating</h2>
+          <div class="score-big" id="res-score">0</div>
+          <p style="font-weight: 700; color: var(--primary-700); margin-bottom: 8px;" id="res-max-pts">out of 36 points possible</p>
+          <div style="display: inline-block;">
+            <span class="badge" id="res-persona-pill" style="font-size: 1rem; padding: 6px 18px;">Explorer</span>
+          </div>
+        </div>
+
+        <div style="text-align: left; margin-bottom: 24px;">
+          <h3 id="res-persona-name" style="font-size: 1.3rem; color: var(--text);">The Curious Explorer</h3>
+          <p id="res-persona-desc" style="font-size: 1.05rem; line-height: 1.6;">
+            Alex has a great curiosity about life! With a balanced mixture of everyday milestones and exciting adventures, they are always up for fresh experiences.
+          </p>
+        </div>
+
+        <div class="debrief-box" style="text-align: left;">
+          <h4>🗣️ Speaking Follow-up: Switch to Past Simple!</h4>
+          <p style="font-size: 0.95rem; margin-bottom: 8px;">
+            Now ask your partner more details about their favorite <strong>"Yes"</strong> experiences:
+          </p>
+          <ul>
+            <li><strong>"When did you do it?"</strong> (e.g. <em>"I went there two summers ago."</em>)</li>
+            <li><strong>"Who were you with?"</strong> / <strong>"What was it like?"</strong></li>
+            <li>Notice: Present Perfect starts the story (experience), and Past Simple gives the details (time, place, actions)!</li>
+          </ul>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <button id="btn-restart" class="btn btn-primary">
+            🔄 Switch Roles & Play Again
+          </button>
+          <button id="btn-review" class="btn btn-ghost">
+            📋 Review Answers
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Custom Alert Modal -->
+  <div id="modal-alert" class="modal-overlay">
+    <div class="modal-content">
+      <h3 id="modal-title" style="color: var(--text); margin-bottom: 8px;">Notice</h3>
+      <p id="modal-msg" style="margin-bottom: 18px; color: var(--text-2);"></p>
+      <button id="modal-close" class="btn btn-primary btn-sm" style="min-width: 100px;">Got it</button>
+    </div>
+  </div>
+
+  <script>
+    // --- QUESTION DATA ---
+    const QUESTIONS_A = [
+      { id: 1, pts: 2, verb: "travel", prompt: "travel / to another European country", full: "Have you ever travelled to another European country?" },
+      { id: 2, pts: 2, verb: "cook", prompt: "cook / a full meal for your family from scratch", full: "Have you ever cooked a full meal for your family from scratch?" },
+      { id: 3, pts: 3, verb: "earn", prompt: "earn / a salary or been paid for a job", full: "Have you ever earned a salary or been paid for a job?" },
+      { id: 4, pts: 1, verb: "stay", prompt: "stay / awake for more than 24 hours straight", full: "Have you ever stayed awake for more than 24 hours straight?" },
+      { id: 5, pts: 2, verb: "perform", prompt: "perform / on a stage (act, dance, or play music)", full: "Have you ever performed on a stage?" },
+      { id: 6, pts: 1, verb: "break", prompt: "break / a bone or had a cast", full: "Have you ever broken a bone or had a cast?" },
+      { id: 7, pts: 1, verb: "lose", prompt: "lose / your smartphone or keys outside your house", full: "Have you ever lost your smartphone or keys outside your house?" },
+      { id: 8, pts: 1, verb: "ride", prompt: "ride / a roller coaster with loop-de-loops", full: "Have you ever ridden a roller coaster with loop-de-loops?" },
+      { id: 9, pts: 2, verb: "travel", prompt: "travel / on an overnight train or sleeper bus", full: "Have you ever travelled on an overnight train or sleeper bus?" },
+      { id: 10, pts: 1, verb: "bake", prompt: "bake / a cake or bread entirely by yourself", full: "Have you ever baked a cake or bread entirely by yourself?" },
+      { id: 11, pts: 2, verb: "volunteer", prompt: "volunteer / at a charity event", full: "Have you ever volunteered at a charity event?" },
+      { id: 12, pts: 2, verb: "meet", prompt: "meet / or spoken to a celebrity or famous creator", full: "Have you ever met or spoken to a celebrity or famous creator?" },
+      { id: 13, pts: 1, verb: "assemble", prompt: "assemble / a piece of flat-pack furniture (like IKEA)", full: "Have you ever assembled a piece of flat-pack furniture?" },
+      { id: 14, pts: 1, verb: "sleep", prompt: "sleep / in a tent out in nature", full: "Have you ever slept in a tent out in nature?" },
+      { id: 15, pts: 3, verb: "win", prompt: "win / a medal, cup, or certificate in a tournament", full: "Have you ever won a medal, cup, or certificate in a tournament?" },
+      { id: 16, pts: 1, verb: "walk", prompt: "walk / into the wrong classroom or meeting by accident", full: "Have you ever accidentally walked into the wrong classroom or meeting?" },
+      { id: 17, pts: 2, verb: "speak", prompt: "speak / English with a native speaker outside school", full: "Have you ever spoken English with a native speaker outside school?" },
+      { id: 18, pts: 1, verb: "swim", prompt: "swim / in the sea or an ocean", full: "Have you ever swum in the sea or an ocean?" },
+      { id: 19, pts: 2, verb: "rescue", prompt: "rescue / or adopted a pet from a shelter", full: "Have you ever rescued or adopted a pet from a shelter?" },
+      { id: 20, pts: 3, verb: "travel", prompt: "travel / on an airplane completely alone", full: "Have you ever travelled on an airplane completely alone?" }
+    ];
+
+    const QUESTIONS_B = [
+      { id: 1, pts: 2, verb: "fly", prompt: "fly / in an airplane to another country", full: "Have you ever flown in an airplane to another country?" },
+      { id: 2, pts: 1, verb: "make", prompt: "make / a digital video or edit with hundreds of views", full: "Have you ever made a digital video or edit that got hundreds of views?" },
+      { id: 3, pts: 2, verb: "take", prompt: "take / care of younger children or a baby alone", full: "Have you ever taken care of younger children or a baby alone?" },
+      { id: 4, pts: 2, verb: "earn", prompt: "earn / money by selling old clothes, gear, or crafts", full: "Have you ever earned money by selling old clothes, gear, or crafts?" },
+      { id: 5, pts: 1, verb: "eat", prompt: "eat / exotic food you couldn't identify at first", full: "Have you ever eaten exotic food you couldn't identify at first?" },
+      { id: 6, pts: 3, verb: "give", prompt: "give / a speech or presentation to the whole school", full: "Have you ever given a speech or presentation in front of the whole school?" },
+      { id: 7, pts: 1, verb: "lock", prompt: "lock / yourself out of your house or flat", full: "Have you ever locked yourself out of your house or flat?" },
+      { id: 8, pts: 1, verb: "travel", prompt: "travel / on a boat, ferry, or ship", full: "Have you ever travelled on a boat, ferry, or ship?" },
+      { id: 9, pts: 2, verb: "repair", prompt: "repair / a broken bike tire or electronic device yourself", full: "Have you ever repaired a broken bike tire or electronic device yourself?" },
+      { id: 10, pts: 1, verb: "binge-watch", prompt: "binge-watch / an entire TV series in a single weekend", full: "Have you ever binge-watched an entire TV series in a single weekend?" },
+      { id: 11, pts: 2, verb: "donate", prompt: "donate / your own pocket money or clothes to charity", full: "Have you ever donated your own pocket money or clothes to charity?" },
+      { id: 12, pts: 1, verb: "get", prompt: "get / stung by a bee, wasp, or jellyfish", full: "Have you ever been stung by a bee, wasp, or jellyfish?" },
+      { id: 13, pts: 1, verb: "plant", prompt: "plant / a seed and grown a plant or vegetable successfully", full: "Have you ever planted a seed and grown a plant or vegetable successfully?" },
+      { id: 14, pts: 2, verb: "hike", prompt: "hike / up a mountain summit", full: "Have you ever hiked up a mountain summit?" },
+      { id: 15, pts: 2, verb: "get", prompt: "get / completely lost in an unfamiliar town or city", full: "Have you ever gotten completely lost in an unfamiliar town or city?" },
+      { id: 16, pts: 1, verb: "send", prompt: "send / a message or meme to the completely wrong group", full: "Have you ever sent a message or meme to the completely wrong group?" },
+      { id: 17, pts: 3, verb: "participate", prompt: "participate / in a school council, protest, or campaign", full: "Have you ever participated in a school council, protest, or campaign?" },
+      { id: 18, pts: 2, verb: "try", prompt: "try / an extreme sport (rock climbing, zipline, surfing)", full: "Have you ever tried an extreme sport?" },
+      { id: 19, pts: 2, verb: "buy", prompt: "buy / something expensive with your own earned money", full: "Have you ever bought something with your own earned money?" },
+      { id: 20, pts: 3, verb: "travel", prompt: "travel / somewhere with only friends (no parents or teachers)", full: "Have you ever travelled somewhere with only friends?" }
+    ];
+
+    // --- APPLICATION STATE ---
+    let currentRole = "A";
+    let partnerName = "";
+    let activeQuestions = [];
+    let answers = {}; // { questionId: 'yes' | 'no' }
+    let helpsShown = {}; // { questionId: boolean }
+
+    // --- DOM REFERENCES ---
+    const screenWelcome = document.getElementById("screen-welcome");
+    const screenInterview = document.getElementById("screen-interview");
+    const screenResults = document.getElementById("screen-results");
+
+    const partnerInput = document.getElementById("partner-name");
+    const cardRoleA = document.getElementById("card-role-a");
+    const cardRoleB = document.getElementById("card-role-b");
+    const btnStart = document.getElementById("btn-start");
+
+    const barPartnerName = document.getElementById("bar-partner-name");
+    const barProgress = document.getElementById("bar-progress");
+    const barScore = document.getElementById("bar-score");
+    const btnViewResults = document.getElementById("btn-view-results");
+    const btnFinishBottom = document.getElementById("btn-finish-bottom");
+    const questionsList = document.getElementById("questions-list");
+    const interviewTitle = document.getElementById("interview-title");
+    const interviewerBadge = document.getElementById("interviewer-badge");
+
+    const resScore = document.getElementById("res-score");
+    const resMaxPts = document.getElementById("res-max-pts");
+    const resPartnerTitle = document.getElementById("res-partner-title");
+    const resPersonaIcon = document.getElementById("res-persona-icon");
+    const resPersonaName = document.getElementById("res-persona-name");
+    const resPersonaDesc = document.getElementById("res-persona-desc");
+    const resPersonaPill = document.getElementById("res-persona-pill");
+    const btnRestart = document.getElementById("btn-restart");
+    const btnReview = document.getElementById("btn-review");
+
+    const modalAlert = document.getElementById("modal-alert");
+    const modalTitle = document.getElementById("modal-title");
+    const modalMsg = document.getElementById("modal-msg");
+    const modalClose = document.getElementById("modal-close");
+
+    // Modal Helper
+    function showModal(title, msg) {
+      modalTitle.textContent = title;
+      modalMsg.textContent = msg;
+      modalAlert.classList.add("active");
+    }
+
+    modalClose.addEventListener("click", () => {
+      modalAlert.classList.remove("active");
+    });
+
+    // --- ROLE SELECTION LOGIC ---
+    function selectRole(role) {
+      currentRole = role;
+      if (role === "A") {
+        cardRoleA.classList.add("selected");
+        cardRoleB.classList.remove("selected");
+        cardRoleA.querySelector("input").checked = true;
+      } else {
+        cardRoleB.classList.add("selected");
+        cardRoleA.classList.remove("selected");
+        cardRoleB.querySelector("input").checked = true;
+      }
+    }
+
+    cardRoleA.addEventListener("click", () => selectRole("A"));
+    cardRoleB.addEventListener("click", () => selectRole("B"));
+
+    // --- START INTERVIEW ---
+    btnStart.addEventListener("click", () => {
+      partnerName = partnerInput.value.trim() || "Partner";
+      activeQuestions = currentRole === "A" ? QUESTIONS_A : QUESTIONS_B;
+      answers = {};
+      helpsShown = {};
+
+      // Header labels
+      barPartnerName.textContent = partnerName;
+      interviewTitle.textContent = currentRole === "A" 
+        ? `Interviewing ${partnerName} (Set A)` 
+        : `Interviewing ${partnerName} (Set B)`;
+      interviewerBadge.textContent = `Interviewer: Student ${currentRole}`;
+
+      renderQuestions();
+      updateScoreAndProgress();
+
+      // Show Screen 2
+      screenWelcome.classList.remove("active");
+      screenResults.classList.remove("active");
+      screenInterview.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // --- RENDER QUESTIONS ---
+    function renderQuestions() {
+      questionsList.innerHTML = "";
+
+      activeQuestions.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${q.id}`;
+
+        const ptBadgeClass = q.pts === 1 ? 'badge-pt-1' : (q.pts === 2 ? 'badge-pt-2' : 'badge-pt-3');
+
+        // Split truncated prompt to highlight the verb
+        const parts = q.prompt.split(" / ");
+        const verbPart = parts[0] ? `<span class="verb">${parts[0]}</span>` : "";
+        const restPart = parts[1] ? ` / ${parts[1]}` : "";
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number">#${idx + 1}</span>
+            <span class="badge ${ptBadgeClass}">+${q.pts} ${q.pts === 1 ? 'pt' : 'pts'}</span>
+          </div>
+
+          <div class="q-prompt-box">
+            <span class="truncated-prompt">${verbPart}${restPart}</span>
+            <div id="help-drawer-${q.id}" class="help-drawer">
+              <strong>Grammar Target:</strong> "${q.full}"
+            </div>
+          </div>
+
+          <div class="actions-grid">
+            <button class="btn-help" type="button" onclick="toggleHelp(${q.id})">
+              💡 Cheat / Help
+            </button>
+
+            <div class="answer-btns">
+              <button type="button" class="btn-choice" id="btn-yes-${q.id}" onclick="setAnswer(${q.id}, 'yes')">
+                ✓ Yes (+${q.pts})
+              </button>
+              <button type="button" class="btn-choice" id="btn-no-${q.id}" onclick="setAnswer(${q.id}, 'no')">
+                ✕ No (0)
+              </button>
+            </div>
+          </div>
+        `;
+        questionsList.appendChild(card);
+      });
+    }
+
+    // --- HELP TOGGLE ---
+    window.toggleHelp = function(qId) {
+      const drawer = document.getElementById(`help-drawer-${qId}`);
+      if (!drawer) return;
+      drawer.classList.toggle("visible");
+      helpsShown[qId] = drawer.classList.contains("visible");
+    };
+
+    // --- ANSWER RECORDING ---
+    window.setAnswer = function(qId, choice) {
+      answers[qId] = choice;
+
+      const card = document.getElementById(`q-card-${qId}`);
+      const btnYes = document.getElementById(`btn-yes-${qId}`);
+      const btnNo = document.getElementById(`btn-no-${qId}`);
+
+      if (card) card.classList.add("answered");
+
+      if (choice === 'yes') {
+        btnYes.classList.add("selected-yes");
+        btnNo.classList.remove("selected-no");
+      } else {
+        btnNo.classList.add("selected-no");
+        btnYes.classList.remove("selected-yes");
+      }
+
+      updateScoreAndProgress();
+    };
+
+    // --- SCORE & PROGRESS CALCULATION ---
+    function calculateTotalScore() {
+      let score = 0;
+      activeQuestions.forEach(q => {
+        if (answers[q.id] === 'yes') {
+          score += q.pts;
+        }
+      });
+      return score;
+    }
+
+    function calculateMaxScore() {
+      return activeQuestions.reduce((sum, q) => sum + q.pts, 0);
+    }
+
+    function updateScoreAndProgress() {
+      const answeredCount = Object.keys(answers).length;
+      const totalCount = activeQuestions.length;
+      const currentScore = calculateTotalScore();
+
+      barProgress.textContent = `${answeredCount}/${totalCount}`;
+      barScore.textContent = `${currentScore} pts`;
+
+      const allDone = answeredCount === totalCount;
+      btnViewResults.disabled = !allDone;
+      btnFinishBottom.disabled = !allDone;
+
+      if (allDone) {
+        btnFinishBottom.textContent = `Finish & Reveal ${partnerName}'s Persona ✨`;
+        btnViewResults.textContent = `View Results ✨`;
+      } else {
+        btnFinishBottom.textContent = `Answer all questions (${answeredCount}/${totalCount})`;
+        btnViewResults.textContent = `Finish (${answeredCount}/${totalCount})`;
+      }
+    }
+
+    // --- SHOW RESULTS ---
+    function showResults() {
+      const totalScore = calculateTotalScore();
+      const maxScore = calculateMaxScore();
+
+      resScore.textContent = totalScore;
+      resMaxPts.textContent = `out of ${maxScore} points possible`;
+      resPartnerTitle.textContent = `${partnerName}'s Experience Score`;
+
+      // Determine persona
+      let personaName = "";
+      let personaDesc = "";
+      let personaIcon = "🌿";
+      let pillClass = "badge-pt-1";
+
+      if (totalScore <= 12) {
+        personaName = "The Cozy Homebody";
+        personaIcon = "🛋️";
+        pillClass = "badge-pt-1";
+        personaDesc = `${partnerName} enjoys safety, peaceful routines, and home comfort. That means there is a whole world of wild, uncharted adventures waiting to be tried in the future!`;
+      } else if (totalScore <= 24) {
+        personaName = "The Curious Explorer";
+        personaIcon = "🗺️";
+        pillClass = "badge-pt-2";
+        personaDesc = `${partnerName} is a well-rounded adventurer! They enjoy stepping out of their comfort zone, learning everyday life skills, and creating memorable stories with friends and family.`;
+      } else {
+        personaName = "The Fearless Adventurer";
+        personaIcon = "🧗‍♂️";
+        pillClass = "badge-pt-3";
+        personaDesc = `Incredible! ${partnerName} is a bold risk-taker and milestone-collector. They have taken on independent challenges, tackled big moments, and accumulated an enviable resume of real-world experiences!`;
+      }
+
+      resPersonaIcon.textContent = personaIcon;
+      resPersonaName.textContent = personaName;
+      resPersonaDesc.textContent = personaDesc;
+      resPersonaPill.textContent = personaName;
+      resPersonaPill.className = `badge ${pillClass}`;
+
+      screenInterview.classList.remove("active");
+      screenResults.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    btnViewResults.addEventListener("click", () => {
+      const answeredCount = Object.keys(answers).length;
+      if (answeredCount < activeQuestions.length) {
+        showModal("Incomplete Interview", `Please finish asking all 20 questions (${answeredCount}/20 answered) before viewing the final score.`);
+        return;
+      }
+      showResults();
+    });
+
+    btnFinishBottom.addEventListener("click", () => {
+      showResults();
+    });
+
+    // Review answers: simply go back to the interview screen
+    btnReview.addEventListener("click", () => {
+      screenResults.classList.remove("active");
+      screenInterview.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Switch roles & restart
+    btnRestart.addEventListener("click", () => {
+      // Toggle role automatically for smooth turn-taking
+      const newRole = currentRole === "A" ? "B" : "A";
+      selectRole(newRole);
+      partnerInput.value = "";
+
+      screenResults.classList.remove("active");
+      screenInterview.classList.remove("active");
+      screenWelcome.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
